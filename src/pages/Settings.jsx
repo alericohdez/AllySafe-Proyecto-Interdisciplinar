@@ -16,7 +16,6 @@ export default function Settings() {
   const [misAlimentos, setMisAlimentos] = useState([]);
   const [cargandoAlimentos, setCargandoAlimentos] = useState(true);
 
-  // Cargar y filtrar los alimentos creados por el usuario activo
   useEffect(() => {
     const cargarMisAlimentos = async () => {
       if (!usuario?.idUsuario) {
@@ -45,7 +44,6 @@ export default function Settings() {
   };
 
   const handleEditarAlimento = (alimento) => {
-    // Navega a AddFood.jsx pasando el alimento completo en location.state
     navigate('/nuevo-alimento', { state: { alimentoEditar: alimento } });
   };
 
@@ -81,7 +79,6 @@ export default function Settings() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
           <div className="space-y-6">
-            {/* Tarjeta de perfil */}
             <div className="bg-white dark:bg-[#142146] border border-slate-200 dark:border-[#142146] rounded-2xl p-4 flex items-center justify-between shadow-xs">
               <div className="flex items-center gap-3.5">
                 <div className="w-12 h-12 rounded-full bg-blue-100 dark:bg-black flex items-center justify-center text-[#1D4ED8] dark:text-[#C5D3FF] font-bold text-sm">
@@ -105,7 +102,6 @@ export default function Settings() {
               </button>
             </div>
 
-            {/* Mis alergias */}
             <div>
               <div className="flex items-center justify-between mb-2 px-1">
                 <h2 className="text-sm font-semibold text-slate-900 dark:text-[#F8F8FF]">
@@ -132,7 +128,6 @@ export default function Settings() {
           </div>
 
           <div className="space-y-6">
-            {/* Lectura y apariencia */}
             <div>
               <h2 className="text-sm font-semibold text-slate-900 dark:text-[#F8F8FF] mb-2 px-1">
                 Lectura y apariencia
@@ -212,7 +207,6 @@ export default function Settings() {
               </div>
             </div>
 
-            {/* Mis alimentos dinámicos */}
             <div>
               <div className="flex items-center justify-between mb-2 px-1">
                 <h2 className="text-sm font-semibold text-slate-900 dark:text-[#F8F8FF]">

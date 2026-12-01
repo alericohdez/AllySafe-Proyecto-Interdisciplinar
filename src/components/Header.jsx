@@ -56,13 +56,15 @@ export default function Header({ showBack = false, title = '' }) {
         </div>
 
         <div className="flex items-center gap-2">
-          <Link
-            to="/ayuda"
-            aria-label="Abrir página de ayuda"
+          <a
+            href="/ayuda/html/index.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Abrir ayuda de usuario"
             className="p-2 rounded-full text-slate-700 dark:text-[#C5D3FF] hover:bg-slate-200 dark:hover:bg-[#142146] transition-colors"
           >
             <HelpCircle className="w-5 h-5" />
-          </Link>
+          </a>
           <Link
             to="/ajustes"
             aria-label="Abrir ajustes y preferencias"

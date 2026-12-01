@@ -181,13 +181,15 @@ export default function AddFood() {
         </div>
 
         <div className="flex items-center gap-2">
-          <Link
-            to="/ayuda"
-            aria-label="Abrir ayuda"
+          <a
+            href="/ayuda/html/index.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Abrir ayuda de usuario"
             className="p-2 rounded-full text-slate-700 dark:text-[#C5D3FF] hover:bg-slate-200 dark:hover:bg-[#142146] transition-colors"
           >
             <HelpCircle className="w-5 h-5" />
-          </Link>
+          </a>
           <Link
             to="/ajustes"
             aria-label="Abrir ajustes"
@@ -305,9 +307,9 @@ export default function AddFood() {
 
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-slate-700 dark:text-[#F8F8FF]">
-                Código de barras 
+                Código de barras
                 <span className="text-slate-400 font-normal"> (opcional)</span>
-              </label> 
+              </label>
               <input
                 type="text"
                 maxLength={50}
@@ -440,8 +442,8 @@ export default function AddFood() {
                             type="button"
                             onClick={() => toggleContiene(al.idAlergeno)}
                             className={`px-2 py-1 rounded-lg font-semibold cursor-pointer ${esContiene
-                                ? 'bg-[#1D4ED8] text-white'
-                                : 'bg-white dark:bg-[#142146] text-slate-600 dark:text-[#C5D3FF]'
+                              ? 'bg-[#1D4ED8] text-white'
+                              : 'bg-white dark:bg-[#142146] text-slate-600 dark:text-[#C5D3FF]'
                               }`}
                           >
                             Contiene
@@ -450,8 +452,8 @@ export default function AddFood() {
                             type="button"
                             onClick={() => toggleTraza(al.idAlergeno)}
                             className={`px-2 py-1 rounded-lg font-semibold cursor-pointer ${esTraza
-                                ? 'bg-slate-800 text-white dark:bg-blue-900'
-                                : 'bg-white dark:bg-[#142146] text-slate-600 dark:text-[#C5D3FF]'
+                              ? 'bg-slate-800 text-white dark:bg-blue-900'
+                              : 'bg-white dark:bg-[#142146] text-slate-600 dark:text-[#C5D3FF]'
                               }`}
                           >
                             Traza
