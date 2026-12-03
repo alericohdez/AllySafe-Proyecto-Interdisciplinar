@@ -1,4 +1,4 @@
-# AllySafe — Frontend Web & PWA (Módulo DAD)
+# AllySafe — Frontend Web & PWA
 
 Aplicación web progresiva (PWA) desarrollada en **React** y **Tailwind CSS** para la consulta de alimentos, gestión de despensa personal y control de alérgenos e intolerancias alimentarias. Se conecta mediante peticiones REST con el backend en Spring Boot.
 
