@@ -3,8 +3,12 @@ import { createContext, useContext, useState, useEffect } from 'react';
 const ThemeContext = createContext();
 
 export function ThemeProvider({ children }) {
-  const [darkMode, setDarkMode] = useState(false);
-  const [fontSize, setFontSize] = useState('normal');
+  const [darkMode, setDarkMode] = useState(
+    () => localStorage.getItem('allysafe_darkMode') === 'true'
+  );
+  const [fontSize, setFontSize] = useState(
+    () => localStorage.getItem('allysafe_fontSize') || 'normal'
+  );
   const [isOnline, setIsOnline] = useState(navigator.onLine);
 
   useEffect(() => {
@@ -14,6 +18,7 @@ export function ThemeProvider({ children }) {
     } else {
       root.classList.remove('dark');
     }
+    localStorage.setItem('allysafe_darkMode', String(darkMode));
   }, [darkMode]);
 
   useEffect(() => {
@@ -21,6 +26,7 @@ export function ThemeProvider({ children }) {
     if (fontSize === 'small') root.style.fontSize = '14px';
     if (fontSize === 'normal') root.style.fontSize = '16px';
     if (fontSize === 'large') root.style.fontSize = '18px';
+    localStorage.setItem('allysafe_fontSize', fontSize);
   }, [fontSize]);
 
   useEffect(() => {
@@ -41,6 +47,5 @@ export function ThemeProvider({ children }) {
   );
 }
 
-// The context hook is intentionally exported alongside its provider.
 // eslint-disable-next-line react-refresh/only-export-components
 export const useTheme = () => useContext(ThemeContext);

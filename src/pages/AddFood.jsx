@@ -12,9 +12,12 @@ import {
   Upload,
   X
 } from 'lucide-react';
-import { obtenerCategorias, obtenerAlergenos } from '../services/api';
-
-const API_URL = 'http://localhost:8080/api';
+import {
+  obtenerCategorias,
+  obtenerAlergenos,
+  guardarAlimento,
+  actualizarAlimento
+} from '../services/api';
 
 export default function AddFood() {
   const navigate = useNavigate();
@@ -117,16 +120,19 @@ export default function AddFood() {
     const nombresContiene = alergenosDisponibles
       .filter((a) => contieneIds.includes(a.idAlergeno))
       .map((a) => a.nombre);
+
     const nombresTrazas = alergenosDisponibles
       .filter((a) => trazasIds.includes(a.idAlergeno))
       .map((a) => a.nombre);
 
-    let textoIngredientes = ingredientes.trim();
-    if (!textoIngredientes && (nombresContiene.length > 0 || nombresTrazas.length > 0)) {
-      const partes = [];
-      if (nombresContiene.length > 0) partes.push(`Contiene: ${nombresContiene.join(', ')}`);
-      if (nombresTrazas.length > 0) partes.push(`Trazas: ${nombresTrazas.join(', ')}`);
-      textoIngredientes = partes.join('. ');
+    let ingredientesFinal = ingredientes.trim();
+    if (nombresContiene.length > 0) {
+      const textoContiene = `Contiene: ${nombresContiene.join(', ')}.`;
+      ingredientesFinal = ingredientesFinal ? `${ingredientesFinal} ${textoContiene}` : textoContiene;
+    }
+    if (nombresTrazas.length > 0) {
+      const textoTrazas = `Puede contener trazas de: ${nombresTrazas.join(', ')}.`;
+      ingredientesFinal = ingredientesFinal ? `${ingredientesFinal} ${textoTrazas}` : textoTrazas;
     }
 
     const payload = {
@@ -134,30 +140,21 @@ export default function AddFood() {
       marca: marca.trim() || null,
       calorias: calorias !== '' ? Number(calorias) : null,
       codigoBarras: codigoBarras.trim() || null,
-      ingredientes: textoIngredientes || null,
+      ingredientes: ingredientesFinal || null,
       usuario: { idUsuario: usuario.idUsuario },
-      categoria: { idCategoria: Number(categoriaId) }
+      categoria: { idCategoria: Number(categoriaId) },
     };
 
     try {
-      const url = esEdicion
-        ? `${API_URL}/alimento/${alimentoEditar.idAlimento}`
-        : `${API_URL}/alimento/guardar`;
-
-      const response = await fetch(url, {
-        method: esEdicion ? 'PUT' : 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-
-      if (!response.ok) {
-        const msg = await response.text();
-        throw new Error(msg || 'No se pudo guardar el alimento en el servidor.');
+      if (alimentoEditar?.idAlimento) {
+        await actualizarAlimento(alimentoEditar.idAlimento, payload);
+      } else {
+        await guardarAlimento(payload);
       }
 
       navigate(esEdicion ? '/ajustes' : '/home');
     } catch (err) {
-      setError(err.message);
+      setError(err.message || 'No se pudo guardar el alimento en el servidor.');
     } finally {
       setGuardando(false);
     }

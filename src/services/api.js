@@ -77,9 +77,28 @@ export const obtenerAlergenos = async () => {
   return await response.json();
 };
 
+export const guardarAlimento = async (alimentoData) => {
+  const response = await fetchConToken(`${API_URL}/alimento/guardar`, {
+    method: 'POST',
+    body: JSON.stringify(alimentoData),
+  });
+  if (!response.ok) throw new Error('Error al guardar el alimento');
+  return response.json();
+};
+
+export const actualizarAlimento = async (id, alimentoData) => {
+  const response = await fetchConToken(`${API_URL}/alimento/${id}`, {
+    method: 'PUT',
+    body: JSON.stringify(alimentoData),
+  });
+  if (!response.ok) throw new Error('Error al actualizar el alimento');
+  return response.json();
+};
+
 export const eliminarAlimento = async (id) => {
-  const response = await fetch(`${API_URL}/alimento/${id}`, {
+  const response = await fetchConToken(`${API_URL}/alimento/${id}`, {
     method: 'DELETE',
   });
-  if (!response.ok) throw new Error('No se pudo eliminar el alimento.');
+  if (!response.ok) throw new Error('Error al eliminar el alimento');
+  return true;
 };
